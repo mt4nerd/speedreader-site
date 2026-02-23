@@ -3,92 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Speed Reader – RSVP Reading | Privacy Policy</title>
+  <title>Speed Reader – RSVP Reading</title>
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #000;
+      --bg2: #111;
+      --bg3: #1a1a1a;
+      --accent: #007AFF;
+      --accent2: #30d158;
+      --text: #fff;
+      --text2: rgba(255,255,255,0.65);
+      --border: rgba(255,255,255,0.1);
+      --radius: 16px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header .brand {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    header nav a {
+      font-size: 0.9rem;
+      color: var(--text2);
+      margin-left: 20px;
+    }
+    header nav a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .app-icon {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(145deg, #1a1a2e, #16213e, #0f3460);
+      border-radius: 27px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 40px rgba(0,122,255,0.3);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text2);
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .app-store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--text);
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+    .app-store-badge:hover { opacity: 0.85; text-decoration: none; }
+    .app-store-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .badge-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text2);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+    }
+
+    /* ── SCREENSHOTS ── */
+    .screenshots-section {
+      padding: 20px 0 60px;
+    }
+    .screenshots-section h2 {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 32px;
+    }
+    .screenshots-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 0 24px 20px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .screenshots-scroll::-webkit-scrollbar { display: none; }
+    .screenshot-frame {
+      flex: 0 0 auto;
+      width: min(220px, 55vw);
+      scroll-snap-align: start;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      transition: transform 0.2s;
+    }
+    .screenshot-frame:hover { transform: translateY(-4px); }
+    .screenshot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ── FEATURES ── */
+    .features-section {
       max-width: 760px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
-      color: #1a1a1a;
-      line-height: 1.7;
-      background: #fff;
+      padding: 20px 24px 80px;
     }
-    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
-    h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.4rem; }
-    p, li { font-size: 1rem; }
-    ul { padding-left: 1.5rem; }
-    .updated { color: #666; font-size: 0.9rem; margin-top: 0; }
-    a { color: #007aff; }
-    footer { margin-top: 3rem; font-size: 0.85rem; color: #888; border-top: 1px solid #e0e0e0; padding-top: 1rem; }
+    .features-section h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    /* ── WHAT IS RSVP ── */
+    .rsvp-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .rsvp-section h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .rsvp-section p {
+      color: var(--text2);
+      max-width: 580px;
+      margin: 0 auto 16px;
+      font-size: 1.05rem;
+    }
+    .wpm-stat {
+      display: inline-block;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      margin: 20px 0;
+    }
+
+    /* ── PRICING ── */
+    .pricing-section {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .pricing-section h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+    .pricing-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+    }
+    .pricing-card .price {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+    .pricing-card .price-note {
+      color: var(--text2);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .pricing-card ul {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+    .pricing-card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pricing-card ul li:last-child { border-bottom: none; }
+    .pricing-card ul li::before { content: "✓"; color: var(--accent2); font-weight: 700; }
+    .trial-note {
+      font-size: 0.85rem;
+      color: var(--text2);
+      margin-top: 16px;
+    }
+
+    /* ── PRIVACY ── */
+    .privacy-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    summary {
+      padding: 20px 24px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg2);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "›";
+      font-size: 1.4rem;
+      transition: transform 0.2s;
+      color: var(--text2);
+    }
+    details[open] summary::after { transform: rotate(90deg); }
+    .privacy-content {
+      padding: 24px;
+      background: var(--bg3);
+    }
+    .privacy-content h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+    .privacy-content h3:first-child { margin-top: 0; }
+    .privacy-content p, .privacy-content ul {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+    .privacy-content ul { padding-left: 1.4rem; }
+    .privacy-content li { margin-bottom: 4px; }
+    .updated { font-size: 0.8rem; color: var(--text2); margin-bottom: 16px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text2);
+    }
+    footer a { color: var(--text2); }
+    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy</h1>
-  <p class="updated">Speed Reader – RSVP Reading &nbsp;|&nbsp; Last updated: February 2025</p>
 
-  <h2>Overview</h2>
-  <p>
-    Speed Reader – RSVP Reading ("the App") is built to respect your privacy.
-    The App is designed to work entirely on your device. We do not collect, store,
-    or share any personal data.
-  </p>
+  <!-- HEADER -->
+  <header>
+    <span class="brand">📖 Speed Reader</span>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </header>
 
-  <h2>Data We Do Not Collect</h2>
-  <ul>
-    <li>We do not collect your name, email address, or any contact information.</li>
-    <li>We do not track your location.</li>
-    <li>We do not record your reading habits, history, or book content.</li>
-    <li>We do not use analytics or third-party tracking SDKs.</li>
-    <li>We do not display advertisements.</li>
-  </ul>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="app-icon">📖</div>
+    <h1>Read faster.<br><span>Think clearer.</span></h1>
+    <p>Speed Reader uses RSVP technology to train your brain to absorb text at extraordinary speeds — one word at a time, right in the centre of your screen.</p>
+    <div class="badge-row">
+      <a class="app-store-badge" href="#" title="Coming soon to the App Store">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+    </div>
+  </section>
 
-  <h2>Data Stored on Your Device</h2>
-  <p>
-    All app data — including your imported books, reading progress, settings, and
-    reading statistics — is stored locally on your device using standard iOS storage
-    (UserDefaults and the app's sandboxed file system). This data never leaves your
-    device and is not accessible to us.
-  </p>
+  <!-- SCREENSHOTS -->
+  <section class="screenshots-section">
+    <h2>See it in action</h2>
+    <div class="screenshots-scroll">
+      <div class="screenshot-frame">
+        <img src="screenshots/screen4.png" alt="Speed Reader opening screen" loading="lazy" />
+      </div>
+      <div class="screenshot-frame">
+        <img src="screenshots/screen1.png" alt="Speed Reader library" loading="lazy" />
+      </div>
+      <div class="screenshot-frame">
+        <img src="screenshots/screen2.png" alt="Speed Reader reading view" loading="lazy" />
+      </div>
+      <div class="screenshot-frame">
+        <img src="screenshots/screen3.png" alt="Speed Reader settings" loading="lazy" />
+      </div>
+    </div>
+  </section>
 
-  <h2>In-App Purchases</h2>
-  <p>
-    The App offers an optional one-time purchase ("Speed Reader Pro") processed
-    entirely through Apple's App Store. We do not handle or store any payment
-    information. Please refer to
-    <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's Privacy Policy</a>
-    for information on how Apple handles purchase data.
-  </p>
+  <!-- WHAT IS RSVP -->
+  <section class="rsvp-section">
+    <h2>What is RSVP?</h2>
+    <p>Rapid Serial Visual Presentation displays words one at a time in a fixed focal point, eliminating unnecessary eye movement and subvocalization.</p>
+    <div class="wpm-stat">800+ WPM</div>
+    <p>Most people read at 200–250 WPM. RSVP readers routinely reach 400, 600, even 800+ words per minute with practice.</p>
+  </section>
 
-  <h2>File Imports</h2>
-  <p>
-    Files you import into the App (EPUB, PDF, TXT, HTML, Markdown) are copied into
-    the App's private sandbox on your device. They are not uploaded anywhere and are
-    not accessible to anyone other than you.
-  </p>
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <h2>Everything you need to read faster</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Import Anything</h3>
+        <p>EPUB, PDF, web pages, HTML, plain text, and Markdown files. If it has words, Speed Reader can read it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Adjustable Speed</h3>
+        <p>Start at a comfortable pace and work your way up. Fine-tune your WPM at any time during reading.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Chapter Navigation</h3>
+        <p>Jump between chapters instantly with real chapter titles extracted from your EPUB files.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Reading Stats</h3>
+        <p>Track your daily word count, reading streaks, books completed, and overall progress over time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Customisable Display</h3>
+        <p>Choose your text colour, adjust the interface, and collapse controls for a distraction-free experience.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Private by Design</h3>
+        <p>Everything stays on your device. No accounts, no tracking, no ads. Your reading is your business.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>Children's Privacy</h2>
-  <p>
-    The App does not knowingly collect any information from children under the age
-    of 13. Because no personal data is collected at all, the App is safe for users
-    of all ages.
-  </p>
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing">
+    <h2>Simple, honest pricing</h2>
+    <div class="pricing-card">
+      <div class="price">$4.99</div>
+      <div class="price-note">One-time purchase · No subscription ever</div>
+      <ul>
+        <li>Up to 1000 WPM reading speed</li>
+        <li>All colour themes and display settings</li>
+        <li>Full book library — unlimited imports</li>
+        <li>Reading stats and streak tracking</li>
+        <li>Chapter navigation with real titles</li>
+        <li>All future updates included</li>
+      </ul>
+      <a class="app-store-badge" href="#" style="width:100%;justify-content:center;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download Free — Try 7 Days Pro
+      </a>
+      <p class="trial-note">Start with a free 7-day trial. Upgrade anytime for a single one-time payment.</p>
+    </div>
+  </section>
 
-  <h2>Changes to This Policy</h2>
-  <p>
-    If we ever update this privacy policy, we will revise the "Last updated" date
-    above. We encourage you to review this page periodically.
-  </p>
+  <!-- PRIVACY -->
+  <section class="privacy-section" id="privacy">
+    <details>
+      <summary>Privacy Policy</summary>
+      <div class="privacy-content">
+        <p class="updated">Last updated: February 2026</p>
+        <h3>Overview</h3>
+        <p>Speed Reader is designed to work entirely on your device. We do not collect, store, or share any personal data.</p>
+        <h3>Data We Do Not Collect</h3>
+        <ul>
+          <li>No name, email, or contact information</li>
+          <li>No location tracking</li>
+          <li>No reading habits, history, or book content</li>
+          <li>No analytics or third-party tracking SDKs</li>
+          <li>No advertisements</li>
+        </ul>
+        <h3>Data Stored on Your Device</h3>
+        <p>All app data — books, reading progress, settings, and statistics — is stored locally on your device using standard iOS storage. This data never leaves your device and is not accessible to us.</p>
+        <h3>In-App Purchases</h3>
+        <p>The optional one-time purchase ("Speed Reader Pro") is processed entirely through Apple's App Store. We do not handle or store any payment information. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> for details.</p>
+        <h3>File Imports</h3>
+        <p>Files you import (EPUB, PDF, TXT, HTML, Markdown) are copied into the app's private sandbox on your device. They are not uploaded anywhere.</p>
+        <h3>Children's Privacy</h3>
+        <p>The app does not collect any information from anyone. It is safe for users of all ages.</p>
+        <h3>Contact</h3>
+        <p>Questions? <a href="https://github.com/mt4nerd/speedreader-site/issues">Open an issue on GitHub</a> or use the App Store support link.</p>
+      </div>
+    </details>
+  </section>
 
-  <h2>Contact</h2>
-  <p>
-    If you have any questions about this privacy policy, please open an issue on our
-    <a href="https://github.com/mt4nerd/speedreader-site" target="_blank">GitHub page</a>
-    or contact us via the App Store support link.
-  </p>
-
+  <!-- FOOTER -->
   <footer>
-    &copy; 2025 Speed Reader – RSVP Reading. All rights reserved.
+    <p>© 2026 Matt Humphreys &nbsp;·&nbsp; <a href="#privacy">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://github.com/mt4nerd/speedreader-site/issues">Support</a></p>
   </footer>
+
 </body>
 </html>
