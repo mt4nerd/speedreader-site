@@ -68,14 +68,17 @@
     .app-icon {
       width: 120px;
       height: 120px;
-      background: linear-gradient(145deg, #1a1a2e, #16213e, #0f3460);
       border-radius: 27px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 56px;
+      display: inline-block;
       margin-bottom: 28px;
       box-shadow: 0 8px 40px rgba(0,122,255,0.3);
+      overflow: hidden;
+    }
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .hero h1 {
       font-size: clamp(2rem, 5vw, 3rem);
@@ -347,7 +350,7 @@
 
   <!-- HEADER -->
   <header>
-    <span class="brand">📖 Speed Reader</span>
+    <span class="brand"><img src="speed_reader.png" alt="" style="width:24px;height:24px;border-radius:6px;vertical-align:middle;margin-right:8px;object-fit:cover;"> Speed Reader</span>
     <nav>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
@@ -357,7 +360,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="app-icon">📖</div>
+    <div class="app-icon"><img src="speed_reader.png" alt="Speed Reader app icon" /></div>
     <h1>Read faster.<br><span>Think clearer.</span></h1>
     <p>Speed Reader uses RSVP technology to train your brain to absorb text at extraordinary speeds — one word at a time, right in the centre of your screen.</p>
     <div class="badge-row">
@@ -411,6 +414,16 @@
         <p>EPUB, PDF, web pages, HTML, plain text, and Markdown files. If it has words, Speed Reader can read it.</p>
       </div>
       <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Share from Any App</h3>
+        <p>Speed Reader appears in the iOS Share Sheet. Found an article in Safari or News? Tap Share → Speed Read and it's instantly imported as clean, readable text.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Paste Text</h3>
+        <p>Import any text you've copied — articles, notes, scripts, anything — directly from the + menu without leaving the app.</p>
+      </div>
+      <div class="feature-card">
         <div class="feature-icon">⚡</div>
         <h3>Adjustable Speed</h3>
         <p>Start at a comfortable pace and work your way up. Fine-tune your WPM at any time during reading.</p>
@@ -422,8 +435,18 @@
       </div>
       <div class="feature-card">
         <div class="feature-icon">📊</div>
-        <h3>Reading Stats</h3>
-        <p>Track your daily word count, reading streaks, books completed, and overall progress over time.</p>
+        <h3>Rich Reading Stats</h3>
+        <p>Total words read, books equivalent, time saved vs. an average reader, today's session breakdown, and a 7-day streak visualiser.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏱</div>
+        <h3>Session Time Tracking</h3>
+        <p>Every reading session is timed. See exactly how long you've spent reading and how it stacks up against a normal pace.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Speed Reading Tips</h3>
+        <p>A built-in tips guide covers everything from getting started to advanced focus and retention techniques. Available from the + menu or Settings.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🎨</div>
@@ -446,10 +469,12 @@
       <div class="price-note">One-time purchase · No subscription ever</div>
       <ul>
         <li>Up to 1000 WPM reading speed</li>
+        <li>Share Sheet import from any app</li>
         <li>All colour themes and display settings</li>
         <li>Full book library — unlimited imports</li>
-        <li>Reading stats and streak tracking</li>
+        <li>Rich reading stats, streaks &amp; time tracking</li>
         <li>Chapter navigation with real titles</li>
+        <li>Speed Reading Tips guide</li>
         <li>All future updates included</li>
       </ul>
       <a class="app-store-badge" href="#" style="width:100%;justify-content:center;">
